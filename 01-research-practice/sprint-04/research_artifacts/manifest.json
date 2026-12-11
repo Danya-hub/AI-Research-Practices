@@ -1,0 +1,113 @@
+{
+  "sprint": 4,
+  "dataset": "sklearn.datasets.load_wine",
+  "dataset_rows": 178,
+  "feature_names": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "config": {
+    "dataset": "sklearn.datasets.load_wine",
+    "split_seed": 42,
+    "model_seed": 42,
+    "test_size": 0.2,
+    "cv_folds": 3,
+    "cv_score": "f1_macro",
+    "noise_levels": [
+      0.0,
+      0.1,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "noise_seeds": [
+      11,
+      23,
+      37,
+      41,
+      53
+    ],
+    "pilot_sigma": 0.2,
+    "pilot_seed": 11
+  },
+  "python_version": "3.11.18",
+  "numpy_version": "1.26.4",
+  "pandas_version": "2.3.2",
+  "sklearn_version": "1.7.2",
+  "joblib_version": "1.5.2",
+  "tuning": {
+    "LR": {
+      "best_params": {
+        "model__C": 0.1
+      },
+      "best_cv_macro_f1": 0.9862945382658644,
+      "candidate_count": 3
+    },
+    "RF": {
+      "best_params": {
+        "model__max_depth": null,
+        "model__n_estimators": 80
+      },
+      "best_cv_macro_f1": 0.9524519297106121,
+      "candidate_count": 4
+    },
+    "GB": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 60
+      },
+      "best_cv_macro_f1": 0.8818715402269239,
+      "candidate_count": 4
+    }
+  },
+  "clean_reference_macro_f1": {
+    "LR": 1.0,
+    "RF": 1.0,
+    "GB": 0.9453132832080201
+  },
+  "pilot_results": [
+    {
+      "model": "LR",
+      "sigma": 0.2,
+      "seed": 11,
+      "Q_clean": 1.0,
+      "Q_noisy": 1.0,
+      "D": 0.0
+    },
+    {
+      "model": "RF",
+      "sigma": 0.2,
+      "seed": 11,
+      "Q_clean": 1.0,
+      "Q_noisy": 1.0,
+      "D": 0.0
+    },
+    {
+      "model": "GB",
+      "sigma": 0.2,
+      "seed": 11,
+      "Q_clean": 0.9453132832080201,
+      "Q_noisy": 0.91514687100894,
+      "D": 0.030166412199080117
+    }
+  ],
+  "pilot_results_file": "pilot_results.csv",
+  "model_files": [
+    "model_LR.joblib",
+    "model_RF.joblib",
+    "model_GB.joblib"
+  ],
+  "split_indices_file": "split_indices.npz",
+  "status": "pilot_passed_main_experiment_not_yet_analyzed"
+}
